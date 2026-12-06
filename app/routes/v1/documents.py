@@ -1,7 +1,21 @@
 from fastapi import APIRouter
-router = APIRouter("v1/documents", tags=["documents"])
+router = APIRouter(
+        prefix="/documents", 
+        tags=["Documents"]
+)
 
 
-@router.get("/get-data")
-async def get_data():
-        return { "message":"hii from v1" }
+@router.get("/")
+async def get_documents():
+    return {
+        "message": "Fetching documents from v1"
+    }
+
+
+@router.get("/{document_id}")
+async def get_document(document_id: int):
+    return {
+        "message": "Fetching document",
+        "version": "v1",
+        "document_id": document_id
+    }
