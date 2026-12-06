@@ -1,8 +1,5 @@
 from fastapi import APIRouter
-from app.routes.v1.documents import router as document_router
+from app.routes.v1.documents import router as document_routes
+router = APIRouter()
 
-
-router = APIRouter(prefix="/app/v1")
-
-router.include_router(document_router)
-
+router.include_router(document_routes)
